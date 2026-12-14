@@ -1,0 +1,56 @@
+TYPE A ERA 2.0 | Apple Connect
+==============================
+Einmalige Einrichtung auf dem iPhone, in der Apple-App «Kurzbefehle».
+Die folgenden Rezepte sind Anleitungen, keine bereits installierten Kurzbefehle.
+Die Bezeichnungen der Aktionen können je nach iOS-Sprache/Version abweichen.
+
+1. Type A Wecker
+- Neuen Kurzbefehl erstellen, exakt «Type A Wecker» nennen.
+- Aktion «Text teilen» (Split Text): Kurzbefehleingabe, eigener Trenner |.
+- «Objekt aus Liste abrufen», erstes Objekt (Uhrzeit HH:mm), Variable Zeit.
+- «Objekt aus Liste abrufen», letztes Objekt AUS DER GETEILTEN LISTE (Titel), Variable Titel.
+- «Datum aus Eingabe abrufen» mit Zeit; erstes erkanntes Datum verwenden.
+- «Wecker erstellen» (Create Alarm) mit dieser Uhrzeit und Titel als Beschriftung.
+- In TYPE A ERA auf Wecker tippen, Zeit und Titel wählen, Kurzbefehl starten.
+- Prüfe den erstellten Wecker in der Uhr-App. Wiederholungen direkt dort einstellen.
+
+2. Type A Erinnerung
+- Neuen Kurzbefehl «Type A Erinnerung» erstellen.
+- «Text teilen»: Kurzbefehleingabe, eigener Trenner |.
+- Erstes Objekt der geteilten Liste ist Datum und Uhrzeit (yyyy-MM-dd HH:mm).
+- Letztes Objekt derselben Liste ist der Titel.
+- «Datum aus Eingabe abrufen» für das erste Objekt; erstes erkanntes Datum verwenden.
+- «Neue Erinnerung hinzufügen» (Add New Reminder): Titel, gewünschte Liste,
+  Hinweis/Alarm zum ermittelten Datum und zur Uhrzeit. Falls nötig, Optionen aufklappen.
+- Erinnerungen-Mitteilungen in iOS erlauben. Einmal einen Test für in zwei Minuten erstellen.
+- In der App gibt es den Reminder oben und eine Glocke bei jeder Aufgabe.
+  Änderungen/Löschen in TYPE A ERA verändern bereits erstellte Apple-Erinnerungen nicht.
+
+3. Type A Kalender
+- Neuen Kurzbefehl «Type A Kalender» erstellen.
+- «Aktuelles Datum», «Datum anpassen» auf Beginn des heutigen Tages (falls verfügbar;
+  alternativ aktuelles Datum minus 1 Tag), als Variable Beginn merken.
+- «Datum anpassen»: 30 Tage zum aktuellen Datum hinzufügen, als Ende merken.
+- «Kalenderereignisse suchen»: Startdatum vor Ende UND Enddatum nach Beginn;
+  bei Bedarf auf ausgewählte Kalender einschränken. Keine Begrenzung aktivieren.
+- Wenn Anzahl der gefundenen Ereignisse 0: Text TYPE_A_EMPTY in Zwischenablage kopieren;
+  ansonsten «Mit jedem wiederholen» für die gefundenen Ereignisse.
+- In der Wiederholung: Details des Wiederholungsobjekts abrufen (Startdatum, Enddatum, Titel).
+- Start und Ende jeweils mit «Datum formatieren», Format «Eigene» / yyyy-MM-dd HH:mm.
+- Text-Aktion innerhalb der Wiederholung mit genau einer Zeile:
+  [formatiertes Startdatum] | [formatiertes Enddatum] | [Titel]
+  Die Klammern durch die jeweiligen magischen Variablen ersetzen; Titel ohne Zeilenumbrüche.
+- Nach der Wiederholung «Text kombinieren» mit Wiederholungsergebnissen, Trenner «Neue Zeilen».
+- Kombinierten Text in Zwischenablage kopieren. Kalenderzugriff erlauben.
+- In TYPE A ERA unter Plan -> Apple-Kalender -> Import den Kurzbefehl starten.
+  Zurück in die App wechseln, Textfeld lange drücken -> Einsetzen -> Importieren.
+  Jeder Import ersetzt die vorige lokale Kopie. Zum Aktualisieren erneut importieren.
+  Ganztägige Termine erscheinen ggf. als 00:00. Zeitzonen werden als lokale Zeit übernommen.
+  Die Daten verlassen durch diese Schnittstelle nicht den Browser bzw. das iPhone;
+  die Zwischenablage kann aber bei aktivem Apple-Handoff geräteübergreifend verfügbar sein.
+  Importierte Termine sind nicht im Aufgaben-Backup enthalten.
+
+Technische Grenzen: Eine PWA kann nicht ohne diese Brücke auf die native Uhr, Erinnerungen
+oder Kalender zugreifen. Keine Live-Synchronisation, keine Hintergrund-Wecker der Web-App.
+Die tatsächliche Ausführung der Kurzbefehle muss auf dem iPhone getestet werden.
+Apple-Dokumentation: https://support.apple.com/de-ch/guide/shortcuts/apd624386f42/ios
